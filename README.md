@@ -1,2 +1,38 @@
-# luci-app-obr
-OpenWrt 一键备份与恢复 LuCI 应用（OpenWrt Backup &amp; Restore）（ImmortalWrt / OpenWrt apk）
+# luci-app-obr · OpenWrt 一键备份与恢复
+
+（OpenWrt One-click Backup & Restore）把整个 `/overlay`（**全部已安装软件包 + 全部配置**）打包为一个 `.tar.gz` 归档，随时可下载保存或一键恢复重启。适用于 ImmortalWrt / OpenWrt x86_64。
+
+> 项目为作者自研（LuCI 界面 + rpcd 后端），在本仓库发布安装包；暂未开放源码。
+
+## 功能
+
+- **备份**：一键打包 overlay 为归档，文件名自动带主机名与时间戳，可直接浏览器下载
+- **恢复**：上传之前下载的 `.tar.gz`，一键恢复全部配置与软件包并自动重启
+- 恢复过程实时显示进度（解压 → 恢复 overlay → 重启），常见失败原因（空间不足、归档损坏等）有明确中文提示
+- f2fs / squashfs 布局均支持；备份文件含 `overlay_backup.tar.gz` 用于校验合法性
+
+## 安装
+
+```sh
+apk add --allow-untrusted ./luci-app-obr-<版本>.apk
+```
+
+## 使用方法
+
+LuCI 菜单 → **系统 → 一键备份与恢复**：
+
+1. **备份**：点「创建备份」→ 等待打包完成 → 点「下载备份」保存到电脑
+2. **恢复**：
+   - 第 ① 步：选择之前下载的 `.tar.gz` 备份文件并上传
+   - 第 ② 步：点「恢复并重启」，等待自动完成（路由器会重启，重启后用备份里的密码/LAN IP 重新连接）
+
+## ⚠️ 恢复注意事项（重要）
+
+- 恢复会**覆盖当前全部配置与已安装软件包**，包括 LAN IP、root 密码、SSH 密钥与软件源，**不可撤销**
+- 跨设备恢复可能导致恢复后无法访问路由器（LAN IP 变了/密码变了），请提前知悉备份内容
+- f2fs 恢复需要接近「备份解压后大小」的 `/overlay` 空闲空间；空间不足时先重启路由器回收空间再试
+- 排查日志：`/tmp/obr/backup.log`、`/tmp/obr/restore.log`
+
+## 版本
+
+- **1.0-r12**：当前发布版（apk-tools v3 容器格式）
