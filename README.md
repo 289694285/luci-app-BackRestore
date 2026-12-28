@@ -2,6 +2,11 @@
 
 （OpenWrt One-click Backup & Restore）把整个 `/overlay`（**全部已安装软件包 + 全部配置**）打包为一个 `.tar.gz` 归档，随时可下载保存或一键恢复重启。适用于 ImmortalWrt / OpenWrt x86_64。
 
+
+## 界面预览
+
+![一键备份与恢复 LuCI 界面](screenshot-obr.png)
+
 ## 项目来源
 
 - 上游项目：**[wukongdaily/OpenBackRestore](https://github.com/wukongdaily/OpenBackRestore/)**
